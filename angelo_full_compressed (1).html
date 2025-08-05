@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'><title>Angelo's Project</title><style>
+body{background:#fff;font-family:Arial,sans-serif;margin:0;padding:0;text-align:center}
+.section{max-width:500px;margin:40px auto;background:#f9f9f9;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);animation:fadeIn .8s ease-out}
+.hidden{display:none}
+h1{color:#d9534f}
+h2{color:#333}
+.question{margin-bottom:15px;text-align:left}
+button{background:#007bff;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:1em}
+button:hover{background:#0056b3}
+.hearts{position:relative;height:100px}
+.heart{width:10px;height:10px;background:red;position:absolute;bottom:0;left:50%;transform:translateX(-50%);animation:float 4s infinite;box-shadow:10px 0 red,20px 0 red,0 10px red,10px 10px red,20px 10px red,30px 10px red,10px 20px red,20px 20px red}
+.heart:nth-child(2){left:40%;animation-delay:1s}
+.heart:nth-child(3){left:60%;animation-delay:2s}
+@keyframes float{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-100px) scale(1.5);opacity:0}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.auto-frame h2{font-size:1.8em;margin-top:20px}
+</style></head><body>
+<!-- Disclaimer Section -->
+<div class="section" id="disclaimer">
+  <h1>⚠ Disclaimer</h1>
+  <p>This project belongs to <strong>Angelo</strong></p>
+  <p>For educational purposes only</p>
+  <button onclick="showSection('quiz')">Start Quiz</button>
+</div>
+
+<!-- Quiz Section -->
+<div class="section hidden" id="quiz" style="position: relative;">
+  <h2>Math Quiz</h2>
+
+  <div class="question">
+    <p>1. What is 5 + 3?</p>
+    <label><input type="radio" name="q1"> 6</label><br>
+    <label><input type="radio" name="q1"> 8</label><br>
+    <label><input type="radio" name="q1"> 9</label>
+  </div>
+  
+  <div class="question">
+    <p>2. What is 12 - 4?</p>
+    <label><input type="radio" name="q2"> 8</label><br>
+    <label><input type="radio" name="q2"> 9</label><br>
+    <label><input type="radio" name="q2"> 7</label>
+  </div>
+  
+  <div class="question">
+    <p>3. What is 3 × 4?</p>
+    <label><input type="radio" name="q3"> 12</label><br>
+    <label><input type="radio" name="q3"> 13</label><br>
+    <label><input type="radio" name="q3"> 14</label>
+  </div>
+  
+  <div class="question">
+    <p>4. What is 15 ÷ 3?</p>
+    <label><input type="radio" name="q4"> 4</label><br>
+    <label><input type="radio" name="q4"> 5</label><br>
+    <label><input type="radio" name="q4"> 6</label>
+  </div>
+  
+  <div class="question">
+    <p>5. Ako pa ba?</p>
+    <button onclick="showSection('end')">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- Thank You Section -->
+<div class="section hidden" id="end">
+  <h2>🎉 Thank You for Answering!</h2>
+  <p>End of Quiz</p>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+  <button onclick="showSection('frame1')">Next</button>
+</div>
+
+<!-- Final Sequence Frames (with hearts) -->
+<div class="section hidden" id="frame1">
+  <h2>The thing is...</h2>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+  <button onclick="showSection('frame2')">Next</button>
+</div>
+
+<div class="section hidden" id="frame2">
+  <h2>I actually made this Java Scripting</h2>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+  <button onclick="showSection('frame3')">Next</button>
+</div>
+
+<div class="section hidden" id="frame3">
+  <h2>To you</h2>
+  <div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+  <button onclick="showSection('frame4')">Next</button>
+</div>
+
+<!-- MIK + Auto Final Screens -->
+<div class="section hidden" id="frame4">
+  <h2>MIK</h2>
+</div>
+
+<div class="section hidden auto-frame" id="frame5">
+  <h2>To tell you that</h2>
+</div>
+
+<div class="section hidden auto-frame" id="frame6">
+  <h2>I miss you</h2>
+</div>
+
+<div class="section hidden auto-frame" id="frame7">
+  <h2>AHHAHAHA</h2>
+</div>
+<script>
+function showSection(id){
+ document.querySelectorAll('.section').forEach(sec=>sec.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='frame4'){setTimeout(()=>showSection('frame5'),2000)}
+ if(id==='frame5'){setTimeout(()=>showSection('frame6'),2000)}
+ if(id==='frame6'){setTimeout(()=>showSection('frame7'),2000)}
+}
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+ const quizArea=document.getElementById("quiz");
+ const maxX=quizArea.clientWidth-noBtn.clientWidth;
+ const maxY=quizArea.clientHeight-noBtn.clientHeight;
+ const randomX=Math.floor(Math.random()*maxX);
+ const randomY=Math.floor(Math.random()*maxY);
+ noBtn.style.position="absolute";
+ noBtn.style.left=randomX+"px";
+ noBtn.style.top=randomY+"px";
+});
+</script></body></html>
